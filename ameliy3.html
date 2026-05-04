@@ -1,0 +1,110 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Aylana Podium</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #0f172a;
+            color: white;
+            font-family: sans-serif;
+            perspective: 1000px; /* 3D chuqurlik beradi */
+            overflow: hidden;
+        }
+
+        .scene {
+            width: 200px;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card {
+            position: absolute;
+            width: 200px;
+            height: 300px;
+            left: 0;
+            top: 0;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e293b;
+            backface-visibility: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: background 0.5s, transform 0.5s;
+        }
+
+        /* O'rinlar uchun ranglar */
+        .gold { background: linear-gradient(135deg, #ffd700, #b8860b); }      /* 1-o'rin sariq/oltin */
+        .silver { background: linear-gradient(135deg, #e2e8f0, #94a3b8); }    /* 2-o'rin kumush */
+        .bronze { background: linear-gradient(135deg, #cd7f32, #8b4513); }    /* 3-o'rin bronza */
+
+        .instruction {
+            margin-top: 150px;
+            padding: 15px 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 30px;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        kbd {
+            background: #334155;
+            padding: 2px 8px;
+            border-radius: 5px;
+            border: 1px solid #475569;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scene" id="scene">
+        <div class="card gold" style="transform: rotateY(0deg) translateZ(250px);">1-o'rin</div>
+        <div class="card silver" style="transform: rotateY(120deg) translateZ(250px);">2-o'rin</div>
+        <div class="card bronze" style="transform: rotateY(240deg) translateZ(250px);">3-o'rin</div>
+    </div>
+
+    <div class="instruction">
+        Aylantirish: <kbd>←</kbd> Chap yoki <kbd>→</kbd> O'ng
+    </div>
+
+    <script>
+        const scene = document.getElementById('scene');
+        let currentAngle = 0;
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                // O'ngga aylantirish (120 gradusga)
+                currentAngle -= 120;
+                rotate();
+            } 
+            else if (e.key === 'ArrowLeft') {
+                // Chapga aylantirish
+                currentAngle += 120;
+                rotate();
+            }
+        });
+
+        function rotate() {
+            scene.style.transform = `rotateY(${currentAngle}deg)`;
+        }
+    </script>
+</body>
+</html>
